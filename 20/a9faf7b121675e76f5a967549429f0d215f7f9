@@ -1,0 +1,41 @@
+references/tool-routing.md
+  s_39a0d1d8898205::t_667228d0561042 13,18,25,27,33,39-42
+references/engineering-standards.md
+  s_39a0d1d8898205::t_fd0fbdf00d676b 7,9-11,13,15
+references/skill-maintenance.md
+  s_39a0d1d8898205::t_f24613500bfcb5 1,3,5-8
+references/engineering-standards/security-and-privacy.md
+  s_39a0d1d8898205::t_a4eda43938c6ca 7,20-23
+README.md
+  s_14ed24578287f5::t_63e8423419c425 61,79-81
+references/engineering-standards/coding-and-verification.md
+  s_39a0d1d8898205::t_112034a31475f4 3,5,7,9-10,13,17,25-27
+references/engineering-standards/collaboration.md
+  s_39a0d1d8898205::t_3442c790ed9036 7,9
+AGENTS.md
+  s_39a0d1d8898205::t_c6775d129abf37 7-8,14-15,17-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "20a9faf7b121675e76f5a967549429f0d215f7f9",
+  "prompts": {},
+  "sessions": {
+    "s_14ed24578287f5": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "7479a694-6b3a-4365-a0a9-f4c84e9388f8",
+        "model": "gemini-4-neon-high"
+      },
+      "human_author": "weidongxuan <weidongxuan@didiglobal.com>"
+    },
+    "s_39a0d1d8898205": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "5682a75c-4cf6-4152-b49e-f0f965d148cf",
+        "model": "gemini-4-neon-high"
+      },
+      "human_author": "weidongxuan <weidongxuan@didiglobal.com>"
+    }
+  }
+}
