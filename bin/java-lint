@@ -1,0 +1,30 @@
+#!/bin/sh
+set -eu
+if [ "$#" -ne 2 ]; then
+  echo 'Usage: java-lint {8|17|21|25} FILE_OR_DIR' >&2
+  exit 2
+fi
+case "$1" in
+  8|17|21|25) version="$1" ;;
+  *) echo 'java-lint: supported versions: 8, 17, 21, 25' >&2; exit 2 ;;
+esac
+if [ ! -e "$2" ]; then
+  echo "java-lint: path not found: $2" >&2
+  exit 2
+fi
+if [ -d "$2" ]; then
+  found=$(find "$2" -type f -name '*.java' -print -quit)
+  if [ -z "$found" ]; then
+    echo "java-lint: no Java files found: $2" >&2
+    exit 2
+  fi
+else
+  case "$2" in
+    *.java) ;;
+    *) echo "java-lint: expected a Java file: $2" >&2; exit 2 ;;
+  esac
+fi
+exec "$HOME/.local/share/agent-lint/pmd-bin-7.30.0/bin/pmd" check \
+  --dir "$2" --use-version "java-$version" --no-cache --no-progress \
+  --rulesets "$HOME/.agents/references/engineering-standards/java-lint-rules.xml" \
+  --format text

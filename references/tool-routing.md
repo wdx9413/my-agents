@@ -1,0 +1,47 @@
+# 工具与护栏
+
+## 高频工具
+
+优先 API、MCP 或 CLI。按用户和项目指定的入口执行，否则按当前宿主实际可用的能力选择。替换工具须保持权限与数据边界，说明影响验收的差异。
+
+| 场景 | 工具或技能 |
+| --- | --- |
+| 取数、指标、表结构 | 项目已有取数工具；口径见项目文档 |
+| 日志、监控、Trace | 项目已有日志和监控入口 |
+| 浏览器、页面验收 | `ego-browser`（需另行安装；未安装时用宿主内置 WebFetch/Playwright 替代）；项目已配置 E2E 工具按项目入口执行 |
+| 本机终端与桌面操作 | 终端用 Ghostty；桌面操作优先业务 API、MCP 或 CLI，需操作窗口、菜单或系统对话框时用 `cua-driver`（需另行安装） |
+| 研发流程、评审、安全与验收 | `craft-super-code`（含 `craft-clarify`、`craft-code-review`、`craft-security`、`craft-product-qa`、`craft-rollover`），见 [PR 与评审](engineering-standards/collaboration.md#pr-与评审) |
+| 排障、提交与交接 | `diagnosing-bugs`、`git`、`craft-rollover`，遵守[全局授权边界](../AGENTS.md#授权与安全) |
+| Office 与文档转换 | `officecli`、`pdf`、`markitdown` |
+| 幻灯片、图表、页面、UI | `archify`、`diagram-design`、`ppt-master`、`visual-explainer`、`frontend-design`、`impeccable` |
+| 搜索与平台只读抓取 | `anysearch`、`agent-reach`；项目数据使用项目授权的入口 |
+| 代码索引、记忆与上下文护栏 | `craft-codebase`、`craft-context`、`craft-datasec`、`craft-slim`、`craft-usage`（均由对应插件自管；未安装时按项目文档兜底） |
+| 调研、润色 | `research`（输出见[调研备忘模板](../templates/research-memo.md)）、`cn-humanizer` |
+| 周报、纪要 | 见[周报模板](../templates/weekly-report.md)和[纪要模板](../templates/meeting-notes.md) |
+| 原型、任务和工作区 | `prototype`、`using-git-worktrees`；任务系统按项目约定 |
+
+## 澄清与技术写作
+
+假设、方案和领域边界需要进一步澄清时，按任务选 `craft-clarify`、`grilling` 或 `domain-modeling`。
+
+流程文档先读[流程设计](engineering-standards/delivery-and-flows.md#流程设计文档)。按交付物选一个当前客户端已启用的技能（`technical-writer:*` 仅 Claude Code 插件可用），无对应插件技能时改用模板：需求用 [PRD 模板](../templates/PRD.md)，设计方案用 `technical-writer:writing-design-docs` 或 [设计文档模板](../templates/design-doc.md)，架构决策用 `technical-writer:recording-decisions` 或 [决策备忘模板](../templates/decision-memo.md)，接口契约用 `technical-writer:documenting-contracts`，操作手册用 `technical-writer:writing-runbooks`，故障复盘用 `technical-writer:writing-postmortems`，文档评审用 `technical-writer:reviewing-technical-prose` 或 [文档评审模板](../templates/doc-review.md)。
+
+技术方案确定后，按可独立验收的结果拆分交付项，保留依赖、反例与验证入口。写入外部任务系统前核对目标和授权。
+
+## 本机护栏
+
+研发安全与 SQL/DDL 门禁优先由 `craft-super-code` / `craft-security` 兜底；按需核对当前环境中的密钥文件访问限制、pre-commit 和 Semgrep，区分已配置、已执行与检查通过。
+
+## 使用原则
+
+- 通用路由只列跨项目可用的工具，项目专用工具在对应项目规则中声明。
+- Web 需求变更先按变更范围裁剪增量验收用例。用户只要求用例时交付用例并标“未执行”；要求实测时优先用 `ego-browser` 操作页面，写入后回读目标对象；无等效工具时报告未执行范围。
+- 同类问题反复出现且可稳定判定时，优先下沉为类型、lint、测试、hook、CI 或 `craft-*` 程序化门禁，不靠文字规则；失败信息应指出位置、约定与复跑命令，存量迁移用基线区分历史与新增。
+- 高风险方案需要人工批注时用 Plannotator；涉及安全边界时按项目规则运行 `craft-security` 或 Semgrep。
+- 代码实现与静态检查按[编码与验证](engineering-standards/coding-and-verification.md)。
+- 技能与插件维护见 [skill-maintenance.md](skill-maintenance.md)。
+
+## 长材料处理
+
+- 日志、大列表 JSON、批量搜索结果和长文件先在工具侧筛选。仍很长时，在原文返回模型前用 `headroom_compress`（或参考 `headroom` 技能），保留压缩结果和可回查哈希。无法提前压缩时先返回计数和相关片段。
+- 用户指令、待改代码、关键报错、精确数字和小输出保留原文。引用报错、行号或测试结果前回查原文。需要完整内容时用 `headroom_retrieve` 按哈希取回。

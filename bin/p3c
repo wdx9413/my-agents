@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""Run the installed P3C rules and treat incomplete scans as failures."""
+import argparse
+import glob
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+parser = argparse.ArgumentParser(description="Scan a Java file or directory with Alibaba P3C/PMD.")
+parser.add_argument("path", help="Java file or directory to scan")
+parser.add_argument("--java-version", choices=("1.8", "9", "10", "11", "12"), default="1.8", help="PMD parser version (default: 1.8)")
+args = parser.parse_args()
+target = Path(args.path)
+if not target.exists() or (target.is_file() and target.suffix != ".java"):
+    sys.exit("p3c: specify an existing Java file or directory")
+if target.is_dir() and not any(target.rglob("*.java")):
+    sys.exit("p3c: no Java files found")
+lib = Path.home() / ".local/share/agent-lint/p3c/lib"
+if not glob.glob(str(lib / "p3c-pmd-*.jar")):
+    sys.exit("p3c: P3C libraries are missing")
+rules = ("comment", "concurrent", "constant", "exception", "flowcontrol", "naming", "oop", "orm", "other", "set")
+rulesets = ",".join(f"rulesets/java/ali-{rule}.xml" for rule in rules)
+try:
+    result = subprocess.run(["java", "-Dfile.encoding=UTF-8", "-cp", str(lib / "*"),
+                             "net.sourceforge.pmd.PMD", "-d", str(target), "-R", rulesets,
+                             "-f", "xml", "-language", "java", "-version", args.java_version, "-no-cache"],
+                            check=False, capture_output=True, text=True, encoding="utf-8")
+except OSError as exc:
+    sys.exit(f"p3c: cannot start Java: {exc}")
+if result.stderr:
+    print(result.stderr, file=sys.stderr, end="")
+try:
+    report = ET.fromstring(result.stdout)
+except ET.ParseError:
+    print(result.stdout, file=sys.stderr, end="")
+    sys.exit(result.returncode or 2)
+ns = {"p": "http://pmd.sourceforge.net/report/2.0.0"}
+errors = report.findall("p:error", ns) + report.findall("p:configerror", ns)
+for error in errors:
+    print(f"p3c: scan error: {error.get('filename', '')}: {error.get('msg', error.get('message', 'unknown'))}", file=sys.stderr)
+for file in report.findall("p:file", ns):
+    for violation in file.findall("p:violation", ns):
+        print(f"{file.get('name')}:{violation.get('beginline')}: {violation.get('rule')}: {''.join(violation.itertext()).strip()}")
+if errors:
+    sys.exit(2)
+sys.exit(result.returncode)

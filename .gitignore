@@ -1,0 +1,9 @@
+# Local installs, per-machine state and credentials
+/skills
+/.local
+/.orca-skill-digests
+/.skill-lock.json
+.env
+.env.*
+*.pem
+*.key
