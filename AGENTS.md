@@ -11,11 +11,11 @@
 
 ## 工作与交付
 
-- 仅在信息不足且影响决策或验收时提问。当前会话已启用 `craft-super-code` 时优先用它组织研发与安全检查；`craft-context` 用于跨会话记忆。缺插件时按[工程索引](~/.agents/references/engineering-standards.md)逐项核对，不免检。
-- 个人任务派工、接续与独立验收读本地 `personal-agent-kit` 的 `AGENTS.md` 和 `workflows/ai-native.md`；个人长期笔记与复盘读 `personal-brain` 的 `AGENTS.md`。以实际工作区为准。
+- 只问影响决策或验收的问题。研发用已启用的 `craft-super-code`，不重复派工；`craft-context` 负责召回项目经验和接收验证反馈。缺插件按[工程索引](~/.agents/references/engineering-standards.md)核对，不免检。
+- 个人多步任务或跨项目接续读 `personal-agent-kit/workflows/ai-native.md`；个人知识查 `personal-brain`。按工作区或 `~/.agents/.local/workspaces.md` 定位，先读目标仓 `AGENTS.md`。项目记录不自动转入个人笔记。
 - 自审并从正常入口验证，回读关键写入。增量单测覆盖率按行、分支分别配置，缺省各 100%。
 - 简体中文，结论先行。区分事实、推断与建议。报告实际命令、结果和验证缺口，分清合入、部署与生效。缺证据不判通过。
-- 优先 API/MCP/CLI；浏览器用 `ego-browser`（需另行安装，未安装时用宿主内置 WebFetch/Playwright 替代），确需桌面 GUI 操作时用 `cua-driver`（需另行安装）。
+- 优先 API/MCP/CLI。界面实测用宿主可用的浏览器或桌面工具，缺少等效能力时说明未验证范围。
 - 写/改代码读[编码与验证](~/.agents/references/engineering-standards/coding-and-verification.md)；评审读[PR 与评审](~/.agents/references/engineering-standards/collaboration.md#pr-与评审)；方案、架构、线上高风险或新建项目规则读[工程索引](~/.agents/references/engineering-standards.md)。
 - 文档、汇报、交接与模板读[工作约定](~/.agents/references/work-conventions.md)；起草或重组文档时按[写作策略](~/.agents/references/writing-structures.md)选择结构、详略和表达方式；选工具或压缩长材料读[工具路由](~/.agents/references/tool-routing.md)。
 

@@ -8,14 +8,16 @@
 | --- | --- |
 | 取数、指标、表结构 | 项目已有取数工具；口径见项目文档 |
 | 日志、监控、Trace | 项目已有日志和监控入口 |
-| 浏览器、页面验收 | `ego-browser`（需另行安装；未安装时用宿主内置 WebFetch/Playwright 替代）；项目已配置 E2E 工具按项目入口执行 |
-| 本机终端与桌面操作 | 终端用 Ghostty；桌面操作优先业务 API、MCP 或 CLI，需操作窗口、菜单或系统对话框时用 `cua-driver`（需另行安装） |
+| 浏览器、页面验收 | 使用项目 E2E 入口、`ego-browser` 或宿主可用的浏览器工具；抓取网页不能代替点击和回读验证 |
+| 本机终端与桌面操作 | 使用当前终端；业务 API、MCP 或 CLI 无法完成时，才使用已授权的 `cua-driver` 或宿主桌面工具 |
 | 研发流程、评审、安全与验收 | `craft-super-code`（含 `craft-clarify`、`craft-code-review`、`craft-security`、`craft-product-qa`、`craft-rollover`），见 [PR 与评审](engineering-standards/collaboration.md#pr-与评审) |
 | 排障、提交与交接 | `diagnosing-bugs`、`git`、`craft-rollover`，遵守[全局授权边界](../AGENTS.md#授权与安全) |
 | Office 与文档转换 | `officecli`、`pdf`、`markitdown` |
 | 幻灯片、图表、页面、UI | `archify`、`diagram-design`、`ppt-master`、`visual-explainer`、`frontend-design`、`impeccable` |
 | 搜索与平台只读抓取 | `anysearch`、`agent-reach`；项目数据使用项目授权的入口 |
-| 代码索引、记忆与上下文护栏 | `craft-codebase`、`craft-context`、`craft-datasec`、`craft-slim`、`craft-usage`（均由对应插件自管；未安装时按项目文档兜底） |
+| 个人任务协调、复盘与复习 | `personal-agent-kit` 管目标、依赖和验收决定；`personal-brain` 只收经本人筛选、可公开的个人判断。已有研发任务只引用证据，不重复建单 |
+| 项目经验与自进化 | `craft-context` 检索候选；核对原始来源，实际采用后才按专项验证结果反馈。失效经验要纠正，扩大共享范围须获授权 |
+| 辅助能力 | `craft-codebase` 定位符号和影响面；`craft-datasec` 辅助脱敏；`craft-slim` 压缩输出；`craft-usage` 核对用量。均不能代替授权、原始证据或验收 |
 | 调研、润色 | `research`（输出见[调研备忘模板](../templates/research-memo.md)）、`cn-humanizer` |
 | 周报、纪要 | 见[周报模板](../templates/weekly-report.md)和[纪要模板](../templates/meeting-notes.md) |
 | 原型、任务和工作区 | `prototype`、`using-git-worktrees`；任务系统按项目约定 |

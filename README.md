@@ -1,5 +1,12 @@
 # 本机 Agent 配置
 
+这里维护全局授权、验收底线和工具入口。**只改一段代码，直接在目标项目做；不必先建个人任务簿。**
+
+- 同一件事要协调多项交付，或在研发之外安排人工验收，先看 [Personal Agent Kit 的工作流程](https://github.com/wdx9413/personal-agent-kit/blob/main/workflows/ai-native.md)。
+- 需要判断一条经验能否复用，项目经验查 `craft-context` 并回到原证据，个人方法查 [Personal Brain](https://github.com/wdx9413/personal-brain)。笔记不能代替项目规则或验收。
+
+本机找不到两个个人仓库时，可在 Git 忽略的 `~/.agents/.local/workspaces.md` 中各写一行仓库名和本机真实根目录。只在需要时读取，核对仓库和权限后再操作；找不到就说明缺口，不自动克隆或上传材料。
+
 ## 写文档
 
 从[模板目录](templates/README.md)按问题选一篇。想把同一件事讲给不同的人听，可以对照[读者怎么预约](templates/PRD.md)和[研发怎么防止重复扣名额](templates/design-doc.md)。
@@ -8,16 +15,16 @@
 
 ### 全局规则
 
-1. 将本仓库放在 `~/.agents`。
-2. 打开或创建 `~/.claude/CLAUDE.md`，保留已有内容，在代码块之外单独添加下面一行。
+1. 将本仓库放在 `~/.agents`。全局只维护 `~/.agents/AGENTS.md`，各项目的 `AGENTS.md` 仍写本项目的差异。
+2. 入口默认为 `~/.claude/CLAUDE.md`；设置了 `CLAUDE_CONFIG_DIR` 时使用该目录的 `CLAUDE.md`。先核对已有文件，保留独立规则。每个入口只选一种方式：直接建指向全局文件的符号链接；或在已有文件的代码块之外单独写 `@~/.agents/AGENTS.md`。不要复制正文。
+3. 新开会话，用 `/context all` 或 `/memory` 检查实际加载来源。若同时看到用户级和项目级入口，先核对两者是否指向同一源文件，避免再加一层导入。
 
-   ```text
-   @~/.agents/AGENTS.md
-   ```
+macOS / Linux 用 `ln -s`。Windows PowerShell 使用 `New-Item -ItemType SymbolicLink`，需要创建链接的权限。下面只为**尚不存在**的 Claude 入口建链，不覆盖旧文件：
 
-3. 新开 Claude Code 会话，运行 `/context all`，在 **Memory files** 中检查加载情况。也可用 `/memory` 查看和打开规则文件。
-
-只保留这一种加载方式。不要再把 `AGENTS.md` 符号链接到 `~/.claude`，否则同一份规则会被加载两次。
+```powershell
+$dir = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { Join-Path $HOME '.claude' }
+New-Item -ItemType SymbolicLink -Path (Join-Path $dir 'CLAUDE.md') -Target (Join-Path $HOME '.agents/AGENTS.md')
+```
 
 [规则文件导入说明](https://code.claude.com/docs/en/memory#import-additional-files) · [加载排查](https://code.claude.com/docs/en/memory#troubleshoot-memory-issues)
 
@@ -40,18 +47,18 @@
 1. 创建目录：`mkdir -p ~/.codex`。
 2. 建立符号链接：`ln -s ~/.agents/AGENTS.md ~/.codex/AGENTS.md`；已有同名文件时先备份或合并，再替换为链接。
 3. 如果已有 `~/.codex/AGENTS.override.md`，它优先于 `AGENTS.md`；先核对其中是否有旧规则，或把覆盖内容合并回本仓库。
-4. 验证：`codex --ask-for-approval never "Summarize the current instructions."`。
+4. 验证：先检查文件指向，再在新会话核对已加载的规则和项目覆盖项。
 5. 如果设置了 `CODEX_HOME`，把路径换成 `$CODEX_HOME/AGENTS.md`。Codex 不保证支持 `@` 导入，用符号链接保持单一事实来源；合并后的规则总量约 32 KiB 封顶（可通过 `project_doc_max_bytes` 调整，超限会静默跳过深层文件）。
 
 #### Antigravity 用户级入口
 
-1. 建立符号链接：`ln -s ~/.agents/AGENTS.md ~/.gemini/AGENTS.md`（覆盖 Antigravity App、Antigravity CLI 与 Antigravity IDE/插件全部端；单文件上限 24 KB，常驻与全局规则共享 20,000 tokens 预算）。
+1. 对照[官方规则说明](https://antigravity.google/docs/rules-workflows)检查 `~/.gemini/` 和 `~/.gemini/config/` 下已有的 `AGENTS.md`、`GEMINI.md`。规则会累加，同一份只挂一次。推荐将 `~/.gemini/AGENTS.md` 链接到 `~/.agents/AGENTS.md`，重开会话核对。
 2. **可选按需条件规则**：若希望在特定文件类型或场景下自动注入专题提醒，可在 `~/.gemini/config/rules/*.md` 放置带 `trigger: glob` 或 `trigger: model_decision` 的薄指针文件，指向 `~/.agents/references/...`，不复制正文。
 3. **可选技能瘦身**：通过 `~/.gemini/config/skills.json` 的 `exclude` 按需屏蔽低频技能，降低每轮技能描述的常驻 token 开销。
 
 只维护一份 `AGENTS.md` 作为事实来源。特定工具的差异用一行 `@AGENTS.md` 或符号链接桥接，不复制内容。
 
-共享规则可按客户端使用已启用的技能。Codex 直接发现 `~/.agents/skills`，本机 Claude Code 通过 `~/.claude/skills` 的符号链接访问该目录。插件和所需工具按客户端配置。 [本机技能维护](references/skill-maintenance.md)
+规则文件只提供指引，不会安装技能或启用插件。分别检查当前客户端的技能入口、插件和事件，见[技能与插件维护](references/skill-maintenance.md)。
 
 ### 维护规则
 
@@ -71,7 +78,8 @@
 | --- | --- |
 | 跨客户端授权、安全、交付底线与常驻偏好 | [全局规则](AGENTS.md) |
 | 研发流程、简洁编码基线、安全/DDL 门禁、评审、QA 与交接 | `craft-super-code` 插件（内置 `craft-clarify` / `craft-code-review` / `craft-security` / `craft-product-qa` / `craft-rollover`） |
-| 跨会话记忆、知识沉淀、本机环境参数与文档审计 | `craft-context` 插件（数据收口于 `~/.craft_data/`） |
+| 项目经验的检索、采用、验证反馈和纠错 | `craft-context` 插件（默认本机 `~/.craft_data/`）；召回是线索，不是采纳或验证 |
+| 符号与影响分析、辅助脱敏、输出压缩、用量核对 | 分别由 `craft-codebase`、`craft-datasec`、`craft-slim`、`craft-usage` 辅助，按当前宿主实际启用能力使用 |
 | 领域/并发/SQL/线上专项检查、本机静态检查与无插件兜底 | [工程索引](references/engineering-standards.md)、[编码与验证](references/engineering-standards/coding-and-verification.md) |
 | 项目命令、差异基线、覆盖率阈值与 CI | 仓库自身配置和项目规则，见[项目模板](templates/project-AGENTS.md) |
 | 非研发写作、长度预算、模板与非 craft 工具路由 | [工作约定](references/work-conventions.md)、[工具路由](references/tool-routing.md)、[templates/](templates/) |
