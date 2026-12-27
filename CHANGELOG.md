@@ -1,5 +1,9 @@
 # 变更记录
 
+## 2026-12-28
+
+- [工作入口](AGENTS.md#工作与交付)按目标推进，新增今日选事、接续、会后行动、阅读决策、周复盘和待验证笔记的[按需路由](references/tool-routing.md)。查询不自动派工，已有工单仍是进度依据。
+
 ## 2026-12-27
 
 - 增量单测改用[四档风险门槛](AGENTS.md#工作与交付)，常规改动默认行 90%、分支 85%。补充[小改动例外和补测预算](references/engineering-standards/coding-and-verification.md#测试与覆盖率)，保留项目和 CI 强制下限。

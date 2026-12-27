@@ -15,11 +15,12 @@
 | Office 与文档转换 | `officecli`、`pdf`、`markitdown` |
 | 幻灯片、图表、页面、UI | `archify`、`diagram-design`、`ppt-master`、`visual-explainer`、`frontend-design`、`impeccable` |
 | 搜索与平台只读抓取 | `anysearch`、`agent-reach`；项目数据使用项目授权的入口 |
-| 个人任务协调、复盘与复习 | `personal-agent-kit` 管目标、依赖和验收决定；`personal-brain` 只收经本人筛选、可公开的个人判断。已有研发任务只引用证据，不重复建单 |
+| 今日安排、接续、周复盘 | 按 `personal-agent-kit/workflows/ai-native.md` 选原工单、`brief.py today`、`flow.py … handoff` 或 `brief.py week`；只用获准来源，未登记不等于没有事做。研发不重复建单 |
+| 阅读、个人方法和复习 | 在 `personal-brain` 查正式库 `notes.py library` 和 `notes.py --root notes review-queue`；待验证判断只作假设，先设计反例。保留草稿和公开分别确认 |
 | 项目经验与自进化 | `craft-context` 检索候选；核对原始来源，实际采用后才按专项验证结果反馈。失效经验要纠正，扩大共享范围须获授权 |
 | 辅助能力 | `craft-codebase` 定位符号和影响面；`craft-datasec` 辅助脱敏；`craft-slim` 压缩输出；`craft-usage` 核对用量。均不能代替授权、原始证据或验收 |
 | 调研、润色 | `research`（输出见[调研备忘模板](../templates/research-memo.md)）、`cn-humanizer` |
-| 周报、纪要 | 见[周报模板](../templates/weekly-report.md)和[纪要模板](../templates/meeting-notes.md) |
+| 周报、纪要、会后行动 | 按[周报模板](../templates/weekly-report.md)或[纪要模板](../templates/meeting-notes.md)核对原文。需要推进时按 `personal-agent-kit/workflows/ai-native.md` 对照已有工单，区分承诺和提议，能做的先做。发出纪要和回写工单分别核对授权 |
 | 原型、任务和工作区 | `prototype`、`using-git-worktrees`；任务系统按项目约定 |
 
 ## 澄清与技术写作

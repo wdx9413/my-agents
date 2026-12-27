@@ -2,7 +2,7 @@
 
 这里维护全局授权、验收底线和工具入口。**只改一段代码，直接在目标项目做；不必先建个人任务簿。**
 
-- 同一件事要协调多项交付，或在研发之外安排人工验收，先看 [Personal Agent Kit 的工作流程](https://github.com/wdx9413/personal-agent-kit/blob/main/workflows/ai-native.md)。
+- 直接说“今天先做什么”“接着做这项，验到可用为止”或“复盘本周返工”。助手按 [Personal Agent Kit 的工作流程](https://github.com/wdx9413/personal-agent-kit/blob/main/workflows/ai-native.md)查允许的原记录，自己排步骤和核对结果。仅询问安排时只给建议，不领取任务。跨项目只协调里程碑，不复制原工单。
 - 需要判断一条经验能否复用，项目经验查 `craft-context` 并回到原证据，个人方法查 [Personal Brain](https://github.com/wdx9413/personal-brain)。笔记不能代替项目规则或验收。
 
 本机找不到两个个人仓库时，可在 Git 忽略的 `~/.agents/.local/workspaces.md` 中各写一行仓库名和本机真实根目录。只在需要时读取，核对仓库和权限后再操作；找不到就说明缺口，不自动克隆或上传材料。
