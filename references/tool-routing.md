@@ -17,9 +17,11 @@
 | 搜索与平台只读抓取 | `anysearch`、`agent-reach`；项目数据使用项目授权的入口 |
 | 今日安排、接续、周复盘 | 按 `personal-agent-kit/workflows/ai-native.md` 选原工单、`brief.py today`、`flow.py … handoff` 或 `brief.py week`；只用获准来源，未登记不等于没有事做。研发不重复建单 |
 | 阅读、个人方法和复习 | 在 `personal-brain` 查正式库 `notes.py library` 和 `notes.py --root notes review-queue`；待验证判断只作假设，先设计反例。保留草稿和公开分别确认 |
-| 项目经验与自进化 | `craft-context` 检索候选；核对原始来源，实际采用后才按专项验证结果反馈。失效经验要纠正，扩大共享范围须获授权 |
+| 记忆、知识、经验和档案 | [按任务选择原生工具](ai-native.md)。`craft-context` 检索和提炼候选，按原始来源复核。实际采用后才按专项验证结果反馈。失效经验要纠正，扩大共享范围须获授权 |
+| 每日知识和复盘 | 默认只整理获准来源。只有明确要求用 Obsidian 时才考虑 daily-knowledge，普通总结不启动聊天采集、自动写库或外发 |
+| 团队协作 | 先查工作区的阶段契约和原任务，按私有清单定位主线、排障和产品设计资料。分支、用途和时效分别核实，归档副本不用于新增记录 |
 | 辅助能力 | `craft-codebase` 定位符号和影响面；`craft-datasec` 辅助脱敏；`craft-slim` 压缩输出；`craft-usage` 核对用量。均不能代替授权、原始证据或验收 |
-| 调研、润色 | `research`（输出见[调研备忘模板](../templates/research-memo.md)）、`cn-humanizer` |
+| 调研、润色 | `research`（输出见[调研备忘模板](../templates/research-memo.md)）、`humanizer-zh` |
 | 周报、纪要、会后行动 | 按[周报模板](../templates/weekly-report.md)或[纪要模板](../templates/meeting-notes.md)核对原文。需要推进时按 `personal-agent-kit/workflows/ai-native.md` 对照已有工单，区分承诺和提议，能做的先做。发出纪要和回写工单分别核对授权 |
 | 原型、任务和工作区 | `prototype`、`using-git-worktrees`；任务系统按项目约定 |
 

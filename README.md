@@ -3,7 +3,7 @@
 这里维护全局授权、验收底线和工具入口。**只改一段代码，直接在目标项目做；不必先建个人任务簿。**
 
 - 直接说“今天先做什么”“接着做这项，验到可用为止”或“复盘本周返工”。助手按 [Personal Agent Kit 的工作流程](https://github.com/wdx9413/personal-agent-kit/blob/main/workflows/ai-native.md)查允许的原记录，自己排步骤和核对结果。仅询问安排时只给建议，不领取任务。跨项目只协调里程碑，不复制原工单。
-- 需要判断一条经验能否复用，项目经验查 `craft-context` 并回到原证据，个人方法查 [Personal Brain](https://github.com/wdx9413/personal-brain)。笔记不能代替项目规则或验收。
+- [跨客户端工作约定](references/ai-native.md)用 `craft-context` 管理记忆、知识、经验和档案。结论回到原证据核对，个人方法查 [Personal Brain](https://github.com/wdx9413/personal-brain)。笔记不能代替项目规则或验收。
 
 本机找不到两个个人仓库时，可在 Git 忽略的 `~/.agents/.local/workspaces.md` 中各写一行仓库名和本机真实根目录。只在需要时读取，核对仓库和权限后再操作；找不到就说明缺口，不自动克隆或上传材料。
 
@@ -78,7 +78,7 @@ New-Item -ItemType SymbolicLink -Path (Join-Path $dir 'CLAUDE.md') -Target (Join
 | --- | --- |
 | 跨客户端授权、安全、交付底线与常驻偏好 | [全局规则](AGENTS.md) |
 | 研发流程、简洁编码基线、安全/DDL 门禁、评审、QA 与交接 | `craft-super-code` 插件（内置 `craft-clarify` / `craft-code-review` / `craft-security` / `craft-product-qa` / `craft-rollover`） |
-| 项目经验的检索、采用、验证反馈和纠错 | `craft-context` 插件（默认本机 `~/.craft_data/`）；召回是线索，不是采纳或验证 |
+| 记忆、知识、经验和档案的检索、采用、验证反馈和纠错 | `craft-context` 插件（默认本机 `~/.craft_data/`）；召回是线索，不是采纳或验证 |
 | 符号与影响分析、辅助脱敏、输出压缩、用量核对 | 分别由 `craft-codebase`、`craft-datasec`、`craft-slim`、`craft-usage` 辅助，按当前宿主实际启用能力使用 |
 | 领域/并发/SQL/线上专项检查、本机静态检查与无插件兜底 | [工程索引](references/engineering-standards.md)、[编码与验证](references/engineering-standards/coding-and-verification.md) |
 | 项目命令、差异基线、覆盖率阈值与 CI | 仓库自身配置和项目规则，见[项目模板](templates/project-AGENTS.md) |
@@ -99,7 +99,7 @@ New-Item -ItemType SymbolicLink -Path (Join-Path $dir 'CLAUDE.md') -Target (Join
 - `agent-reach`
 - `anysearch`
 - `archify`
-- `cn-humanizer`
+- `humanizer-zh`
 - `code-review`
 - `codebase-design`
 - `create-statusline`
@@ -177,3 +177,7 @@ New-Item -ItemType SymbolicLink -Path (Join-Path $dir 'CLAUDE.md') -Target (Join
 - `wizard`
 - `writing-plans`
 - `xlsx`
+
+### 引用自 SmartWork
+
+本机按需安装 `smartwork-cli` 和 `smartwork-grove`。使用前核对当前工作区的权限和数据范围。
