@@ -2,6 +2,12 @@
 
 Codex、Claude Code 和 Antigravity 共用这份规则。先读当前项目的 AGENTS.md。简单问题直接回答，已有工作沿用原记录。工具仓按本人私有配置 `~/.agents/.local/workspaces.md` 定位，缺路径先核对当前工作区。路径只帮助定位，不能授予访问、写入或外发权限。
 
+## 工程交付
+
+从本机工作区清单定位 ai-native-kit。需要分阶段研发时先看该仓 workflows/execution.md，在目标项目根目录运行该仓的 native.py。默认 Native 直接从会话接续，无需平台配置。只有明确选用 SmartSpace、Melos 或 Hybrid 时才读取对应受信配置，不自动降级或重复派工。个人工程选 personal，业务交付按风险分流。普通问答无需建账。
+
+在当前原生客户端按[分支与提交](engineering-standards/collaboration.md#分支与提交)执行。直接核对原需求、Git 远端、测试与评审记录和实际运行入口。交付不依赖额外的任务平台、远端角色部署或常驻服务。只改原生指引时，核实客户端引用的文件和版本。发布插件或应用时，另外核实实际安装或运行的版本。
+
 ## 安排和接续
 
 - 今天和本周。在 personal-agent-kit 根目录运行 `python3 brief.py today --json` 或 `python3 brief.py week --json`。只查本人登记的任务簿。books 为零时，结合已授权的原任务说明覆盖范围。不要扫描全部项目。
