@@ -1,0 +1,21 @@
+AGENTS.md
+  s_38e36f12112bbc::t_20df0c7acab52d 17
+references/engineering-standards/collaboration.md
+  s_38e36f12112bbc::t_f5745bc8fc34af 5-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.10",
+  "base_commit_sha": "4e4be94752748947f33eb303b3a66fd10271a18a",
+  "prompts": {},
+  "sessions": {
+    "s_38e36f12112bbc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bb6c-64f2-7b62-9e6a-f564fc4903da",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "weidongxuan <weidongxuan@didiglobal.com>"
+    }
+  }
+}
