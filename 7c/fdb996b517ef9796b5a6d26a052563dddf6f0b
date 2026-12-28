@@ -1,0 +1,21 @@
+README.md
+  s_eecfe9d348c628::t_f292726323cd61 181-183
+references/tool-routing.md
+  s_eecfe9d348c628::t_0c70bc616743fc 20-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.10",
+  "base_commit_sha": "7cfdb996b517ef9796b5a6d26a052563dddf6f0b",
+  "prompts": {},
+  "sessions": {
+    "s_eecfe9d348c628": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bafe-1ded-7ab0-86de-8fe1b07b3038",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "weidongxuan <weidongxuan@didiglobal.com>"
+    }
+  }
+}
