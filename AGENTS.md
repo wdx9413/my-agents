@@ -14,7 +14,7 @@
 - 按目标查证、执行、复验，只问关键取舍和阻塞。研发用 `craft-super-code`，不重复派工；`craft-context` 统一处理跨会话记忆、知识、经验与档案，覆盖研发、工作、阅读、个人试验和复盘。缺插件按[工程索引](~/.agents/references/engineering-standards.md)兜底。
 - 今日安排、接续、会后行动、阅读决策、复盘或多步个人任务读 `personal-agent-kit/workflows/ai-native.md`，个人知识查 `personal-brain`。按工作区或 `~/.agents/.local/workspaces.md` 定位，先读各仓 `AGENTS.md`。项目记录不自动入笔记。个人流程独立运行，团队规范和内部知识只在获准的工作范围内叠加。
 - 需要召回、沉淀、接续或切换客户端时读[原生工作流程](~/.agents/references/ai-native.md)，按任务直接使用对应 Skill、插件或仓库命令。公司任务可借鉴个人方法，内网检索仅用于已获准的公司场景。结束时按价值提炼，不强求每类都有。只读任务不持久化，获准后先存本机草稿。持久偏好、写知识仓、公开、提交、推送、外发分别核对授权。
-- 个人工程和已启用 `ai_release` 的业务仓按[分支与提交](references/engineering-standards/collaboration.md#分支与提交)交付。任务分支验证通过后按授权合入长期保留的 `ai_release`。每次发起主分支 CR 前、实际合并前、正式发布后均将最新主分支同步到 `ai_release`。个人知识库和日记可按授权直接提交主分支。
+- 个人工程和已启用 `ai_release` 的业务仓按[分支与提交](references/engineering-standards/collaboration.md#分支与提交)交付。唯一的插件发布仓 `craft-marketplace` 只在现有 `main` 主工作树维护，不建其他分支或工作树。其余工程的任务分支验证通过后按授权合入长期保留的 `ai_release`。每次发起主分支 CR 前、实际合并前、正式发布后均将最新主分支同步到 `ai_release`。个人知识库和日记可按授权直接提交主分支。
 - 自审并从正常入口验证，回读关键写入。增量单测行和分支覆盖率采用 `craft-super-code` 的风险分级默认值，遵守项目和 CI 强制下限。
 - 简体中文，结论先行。区分事实、推断与建议。报告实际命令、结果和验证缺口，分清合入、部署与生效。缺证据不判通过。
 - 优先 API/MCP/CLI。界面实测用宿主可用的浏览器或桌面工具，缺少等效能力时说明未验证范围。
