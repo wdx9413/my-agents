@@ -8,7 +8,7 @@
 | --- | --- |
 | 取数、指标、表结构 | 项目已有取数工具；口径见项目文档 |
 | 日志、监控、Trace | 项目已有日志和监控入口 |
-| 浏览器、页面验收 | 使用项目 E2E 入口、`ego-browser` 或宿主可用的浏览器工具；抓取网页不能代替点击和回读验证 |
+| 浏览器、页面验收 | 默认用 [ego-lite](#浏览器路由) 复用登录态。抓取网页不能代替点击和回读验证 |
 | 本机终端与桌面操作 | 使用当前终端；业务 API、MCP 或 CLI 无法完成时，才使用已授权的 `cua-driver` 或宿主桌面工具 |
 | 研发流程、评审、安全与验收 | `craft-super-code`（含 `craft-clarify`、`craft-code-review`、`craft-security`、`craft-product-qa`、`craft-rollover`），见 [PR 与评审](engineering-standards/collaboration.md#pr-与评审) |
 | 排障、提交与交接 | `diagnosing-bugs`、`git`、`craft-rollover`，遵守[全局授权边界](../AGENTS.md#授权与安全) |
@@ -25,6 +25,14 @@
 | 周报、纪要、会后行动 | 按[周报模板](../templates/weekly-report.md)或[纪要模板](../templates/meeting-notes.md)核对原文。需要推进时按 `personal-agent-kit/workflows/ai-native.md` 对照已有工单，区分承诺和提议，能做的先做。发出纪要和回写工单分别核对授权 |
 | 原型、任务和工作区 | `prototype`、`using-git-worktrees`；任务系统按项目约定 |
 
+## 浏览器路由
+
+1. 业务查询优先走获准的 API、MCP 或 CLI。需要浏览器交互或实测时，默认用 ego-lite。先读 [ego-browser Skill](~/.agents/skills/ego-browser/SKILL.md)，运行 `ego-browser skill` 查看本机指引。用户或项目明确指定的入口、既有隔离 E2E 测试按原要求执行，单列其证据范围。
+2. 通过 `ego-browser nodejs` 操作。一个目标只用一个任务空间，接续先确认原页面、环境和目标对象。复用现有登录态，不导出凭据，不清理站点数据，不关闭用户页面。用户接管即停，确需登录或验证时按技能交给用户。
+3. 启动、连接、沙箱或脚本传递受阻时，按 [MCP 指引](~/.agents/skills/ego-browser/references/mcp.md) 只回退 ego-browser MCP。CLI 缺失按技能安装指引诊断，不擅自安装。两条路径均不可用时报告工具阻塞和未验证项，不自行切到内置浏览器、Playwright、DevTools 或桌面。切换通道先检查当前状态，避免重复提交。
+4. 页面卡住先检查加载状态、弹窗和新标签。确认没有未保存编辑或重复写入风险后，才在原空间重新加载。仅依据实际页面或接口证据判断登录态与业务结果。工具连接失败不代表登录失效，出现登录页不等于服务故障。写入后回读同一目标，未知结果先核对，不盲重试。
+5. 受管研发任务在允许记录且支持 `craft-delivery browser` 时按插件手册登记通道、切换原因、登录态和验收结果。只读咨询不另行落盘。不把地址、账号、凭据、页面正文、截图或原始报错写进 Trace。
+
 ## 澄清与技术写作
 
 假设、方案和领域边界需要进一步澄清时，按任务选 `craft-clarify`、`grilling` 或 `domain-modeling`。
@@ -40,7 +48,7 @@
 ## 使用原则
 
 - 通用路由只列跨项目可用的工具，项目专用工具在对应项目规则中声明。
-- Web 需求变更先按变更范围裁剪增量验收用例。用户只要求用例时交付用例并标“未执行”；要求实测时优先用 `ego-browser` 操作页面，写入后回读目标对象；无等效工具时报告未执行范围。
+- Web 需求变更按影响范围选验收用例。只要求用例时标记未执行。实测按[浏览器路由](#浏览器路由)执行。
 - 同类问题反复出现且可稳定判定时，优先下沉为类型、lint、测试、hook、CI 或 `craft-*` 程序化门禁，不靠文字规则；失败信息应指出位置、约定与复跑命令，存量迁移用基线区分历史与新增。
 - 高风险方案需要人工批注时用 Plannotator；涉及安全边界时按项目规则运行 `craft-security` 或 Semgrep。
 - 代码实现与静态检查按[编码与验证](engineering-standards/coding-and-verification.md)。
